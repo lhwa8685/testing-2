@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f0f2f5; padding: 20px; margin: 0; }
+    .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; flex-direction: column; height: 95vh; }
+    
+    .header { background-color: #7bc144; color: white; padding: 15px; text-align: center; flex-shrink: 0; }
+    .nav { background: #e9ecef; padding: 10px; border-bottom: 1px solid #dee2e6; text-align: center; flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+    .nav button { padding: 6px 12px; border: 1px solid #ddd; background: #fff; border-radius: 4px; cursor: pointer; font-weight: bold; color: #495057; font-size: 0.85em; transition: 0.2s; }
+    .nav button.active { background: #7bc144; color: white; border-color: #7bc144; }
+
+    .main-content { display: flex; flex: 1; overflow: hidden; }
+    
+    .input-panel { width: 380px; padding: 20px; border-right: 1px solid #eee; overflow-y: auto; background: #fafafa; }
+    .input-group { margin-bottom: 12px; }
+    .input-group label { display: block; font-size: 0.8em; font-weight: bold; color: #666; margin-bottom: 3px; }
+    .input-group input, .input-group textarea, .input-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; font-size: 0.9em; }
+    
+    .preview-panel { flex: 1; padding: 20px; overflow-y: auto; background: #fff; display: flex; flex-direction: column; }
+    .preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .preview-title { font-weight: bold; color: #7bc144; font-size: 1.1em; }
+    
+    .email-container { border: 1px solid #e0e0e0; padding: 40px; border-radius: 8px; background: white; min-height: 500px; box-shadow: inset 0 0 10px rgba(0,0,0,0.02); line-height: 1.5; }
+    
+    .copy-btn { background: #7bc144; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9em; }
+    .copy-btn:hover { background: #69a53a; }
+
+    .highlight-box { background-color: #f8f9fa; border-left: 4px solid #7bc144; padding: 15px; margin: 15px 0; }
+    .sch-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    .sch-table th { background-color: #7bc144; color: #ffffff; border: 1px solid #333; padding: 8px; text-align: left; font-size: 0.9em; }
+    .sch-table td { border: 1px solid #333; padding: 8px; font-size: 0.9em; }
+    .warning-box { background-color: #fff4e5; border: 1px dashed #ffa726; padding: 15px; margin: 20px 0; font-size: 0.9em; color: #663c00; }
+    .step-indicator { display: inline-block; background: #7bc144; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.75em; margin-bottom: 10px; }
+    .footer-sig { border-top: 1px solid #eee; margin-top: 25px; padding-top: 15px; color: #777; font-size: 0.85em; }
+
+    .hidden { display: none; }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2 style="margin:0;">POADesign Production Email Template</h2>
+        </div>
+        
+        <div class="nav" id="templateNav">
+            <button class="active" onclick="switchTemplate('stage1')">1. Enquiry & Schedule</button>
+            <button onclick="switchTemplate('stage2')">2. Artwork Received</button>
+            <button onclick="switchTemplate('stage3')">3. Preview & Censorship</button>
+            <button onclick="switchTemplate('stage4')">4. Color Test Sent</button>
+            <button onclick="switchTemplate('stage5')">5. Color Test Confirmed</button>
+            <button onclick="switchTemplate('stage6')">6. Final Approval / Mass Prod</button>
+        </div>
+
+        <div class="main-content">
+            <div class="input-panel">
+                <div class="input-group"><label>Receiver (Client Name)</label><input type="text" id="in_client" value="--Client--" oninput="updatePreview()"></div>
+                <div class="input-group"><label>POAD sitecode (s)</label><input type="text" id="in_site" value="--POAD Sitecode--" oninput="updatePreview()"></div>
+                <div class="input-group"><label>Launch Date</label><input type="text" id="in_launch" value="23 Feb 2026" oninput="updatePreview()"></div>
+                <hr>
+                
+                <!-- Stage 1 -->
+                <div id="inputs_stage1" class="template-inputs">
+                    <div class="input-group"><label>Download Link (Spec)</label><input type="text" id="in_spec" value="--Download Link--" oninput="updatePreview()"></div>
+                    <div class="input-group"><label>Censorship Date</label><input type="text" id="in_date_censor" value="13 Feb 2026 (11:00AM)" oninput="updatePreview()"></div>
+                    <div class="input-group"><label>Artwork Deadline</label><input type="text" id="in_dl_artwork" value="13 Feb 2026 (11:00AM)" oninput="updatePreview()"></div>
+                    <div class="input-group"><label>Color Test Send Date</label><input type="text" id="in_date_ct_send" value="23 Feb 2026" oninput="updatePreview()"></div>
+                    <div class="input-group"><label>Color Test Confirm Date</label><input type="text" id="in_date_ct_ok" value="24 Feb 2026 (03:00PM)" oninput="updatePreview()"></div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div id="inputs_stage2" class="template-inputs hidden">
+                    <div class="input-group"><label>Received Files</label><input type="text" id="in_files" value="--Filename--" oninput="updatePreview()"></div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div id="inputs_stage3" class="template-inputs hidden">
+                    <div class="input-group"><label>Contact Person 1 (Sales)</label><input type="text" id="in_p1" value="--Name--" oninput="updatePreview()"></div>
+                    <div class="input-group"><label>Contact Person 2 (Censorship)</label><input type="text" id="in_p2" value="--Name--" oninput="updatePreview()"></div>
+                    <div class="input-group"><label>Printing Deadline</label><input type="text" id="in_print_dl" value="11 Feb 2026" oninput="updatePreview()"></div>
+                </div>
+
+                <!-- Stage 4 -->
+                <div id="inputs_stage4" class="template-inputs hidden">
+                    <div class="input-group"><label>Tracking / Delivery Time</label><input type="text" id="in_deliv" value="Today by 4:00 PM" oninput="updatePreview()"></div>
+                    <div class="input-group"><label>Attn Person</label><input type="text" id="in_attn" value="--Name--" oninput="updatePreview()"></div>
+                </div>
+
+                <!-- Stage 5 -->
+                <div id="inputs_stage5" class="template-inputs hidden">
+                    <div class="input-group"><label>Chosen Option</label><input type="text" id="in_option" value="--Client's Comments--" oninput="updatePreview()"></div>
+                </div>
+
+                <!-- Stage 6 -->
+                <div id="inputs_stage6" class="template-inputs hidden">
+                    <div class="input-group"><label>Owner Approval Date</label><input type="text" id="in_owner_ok" value="11 Feb 2026" oninput="updatePreview()"></div>
+                </div>
+
+                <hr>
+                <div class="input-group"><label>Sender Name</label><input type="text" id="in_myname" value="Salvia Au" oninput="updatePreview()"></div>
+                <div class="input-group"><label>Job Title</label><input type="text" id="in_jobtitle" value="Print Production Officer" oninput="updatePreview()"></div>
+            </div>
+
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <span class="preview-title" id="previewTitle">1. Enquiry & Working Schedule</span>
+                    <button class="copy-btn" onclick="copyPreview()">Copy to Outlook</button>
+                </div>
+                <div class="email-container" id="emailPreview"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStage = 'stage1';
+
+        function switchTemplate(stage) {
+            currentStage = stage;
+            document.querySelectorAll('#templateNav button').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('onclick').includes(stage));
+            });
+            document.querySelectorAll('.template-inputs').forEach(div => div.classList.add('hidden'));
+            document.getElementById('inputs_' + stage).classList.remove('hidden');
+            
+            const titles = {
+                stage1: '1. Enquiry & Working Schedule',
+                stage2: '2. Artwork Received & Pre-press Check',
+                stage3: '3. Visual Preview & Censorship Submission',
+                stage4: '4. Color Test Dispatch Notice',
+                stage5: '5. Color Test Confirmation Received',
+                stage6: '6. Final Approval & Mass Production Release'
+            };
+            document.getElementById('previewTitle').innerText = titles[stage];
+            updatePreview();
+        }
+
+        function updatePreview() {
+            const client = document.getElementById('in_client').value;
+            const site = document.getElementById('in_site').value;
+            const launch = document.getElementById('in_launch').value;
+            const myname = document.getElementById('in_myname').value;
+            const jobtitle = document.getElementById('in_jobtitle').value;
+            let html = '';
+
+            if (currentStage === 'stage1') {
+                const spec = document.getElementById('in_spec').value;
+                const censor = document.getElementById('in_date_censor').value;
+                const dl_aw = document.getElementById('in_dl_artwork').value;
+                const ct_send = document.getElementById('in_date_ct_send').value;
+                const ct_ok = document.getElementById('in_date_ct_ok').value;
+                
+                html = `
+                    <div class="step-indicator">STAGE 1: ENQUIRY</div>
+                    <p>Dear ${client},</p>
+                    <p>Please find the below schedule and spec for your handling. Thanks!</p>
+                    <div class="highlight-box">
+                        <strong>${site} spec:</strong> <a href="${spec}">${spec}</a><br>
+                        <strong>Launch date:</strong> ${launch}
+                    </div>
+                    <table class="sch-table">
+                        <thead><tr><th style="width:160px;">Date</th><th>Action Items</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td style="color:#D32F2F; font-weight:bold; background-color: #FFEBEE;">${censor}</td>
+                                <td>
+                                    <strong>Jpeg file preview (final layout) and mock up for censorship.</strong><br>
+                                    Sent color reference to POAD (if needed).<br>
+                                    <i>(The approval of censorship shall be taken for 5 working days)</i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="color:#D32F2F; font-weight:bold; background-color: #FFEBEE;">${dl_aw}</td>
+                                <td>
+                                    <strong>Deadline for artwork submission</strong><br>
+                                    <i>(otherwise this schedule thereafter will be postponed, the lost display date will be forfeited accordingly)</i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="color:#2E7D32; font-weight:bold; background-color: #E8F5E9;">${ct_send}</td>
+                                <td>
+                                    <strong>Send color test to client</strong><br>
+                                    <i>(color testing and P&I job will only be processed after receiving the signed booking order)</i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="color:#2E7D32; font-weight:bold; background-color: #E8F5E9;">${ct_ok}</td>
+                                <td><strong>Color test print confirmation</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="color:#002D5E; font-weight:bold; background-color: #E3F2FD;">${launch}</td>
+                                <td><strong>Installation of display material</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+            } else if (currentStage === 'stage2') {
+                const files = document.getElementById('in_files').value;
+                html = `
+                    <div class="step-indicator">STAGE 2: ARTWORK RECEIVED</div>
+                    <p>Dear ${client},</p>
+                    <p>This is to confirm that we have received the following artwork files for <strong>${site}</strong>:</p>
+                    <p style="padding-left: 20px;">• <code>${files}</code></p>
+                    <p>Our production team is now conducting a technical pre-press check. We will prepare the visual preview and arrange for censorship submission shortly. Should there be any technical issues with the files, we will notify you immediately.</p>
+                `;
+            } else if (currentStage === 'stage3') {
+                const p1 = document.getElementById('in_p1').value;
+                const p2 = document.getElementById('in_p2').value;
+                const dl = document.getElementById('in_print_dl').value;
+                html = `
+                    <div class="step-indicator">STAGE 3: PREVIEW & CENSORSHIP</div>
+                    <p>Dear ${p1},</p>
+                    <p>Please advise contract status & payment status to POAD. Thanks!</p>
+                    <br>
+                    <p>Dear ${p2},</p>
+                    <p>Enclosed please find preview for censorship. Many thanks!</p>
+                    <div class="highlight-box">
+                        <strong>Client:</strong> ${client}<br>
+                        <strong>Sites:</strong> ${site}<br>
+                        <strong>Launch Date:</strong> ${launch}
+                    </div>
+                    <p><span style="background-color: yellow; padding: 2px 5px; font-weight: bold;">Printing Deadline: ${dl}</span></p>
+                    <p>Please note that the final display is subject to formal approval by the Site Owner. To meet the tight schedule, production will proceed as planned. Any reproduction costs or installation delays due to late owner response or rejection will be borne by the Client.</p>
+                `;
+            } else if (currentStage === 'stage4') {
+                const deliv = document.getElementById('in_deliv').value;
+                const attn = document.getElementById('in_attn').value;
+                html = `
+                    <div class="step-indicator">STAGE 4: COLOR TEST DISPATCH</div>
+                    <p>Dear ${client},</p>
+                    <p>The color test for <strong>${site}</strong> has been produced and is now being dispatched to your office.</p>
+                    <div class="highlight-box">
+                        <strong>Attn:</strong> ${attn}<br>
+                        <strong>Estimated Arrival:</strong> ${deliv}
+                    </div>
+                    <p>Kindly review the physical sample for color accuracy. Please note that slight variations may occur between the screen preview and the actual print on the specified material.</p>
+                `;
+            } else if (currentStage === 'stage5') {
+                const opt = document.getElementById('in_option').value;
+                html = `
+                    <div class="step-indicator">STAGE 5: COLOR TEST CONFIRMED</div>
+                    <p>Dear ${client},</p>
+                    <p>Thank you for your confirmation on the color test for <strong>${site}</strong> (Chosen: <strong>${opt}</strong>).</p>
+                    <p>We are now standing by for the <span style="background-color: yellow; font-weight: bold;">FORMAL CENSORSHIP CONFIRMATION FROM THE SITE OWNER</span>. To ensure we meet the launch date, we have prepared all materials for mass production, but will only release the final print once formal approval is granted.</p>
+                `;
+            } else if (currentStage === 'stage6') {
+                const ok = document.getElementById('in_owner_ok').value;
+                html = `
+                    <div class="step-indicator" style="background: #28a745;">STAGE 6: FINAL APPROVAL</div>
+                    <p>Dear ${client},</p>
+                    <p>We are pleased to inform you that we have received the <strong>Formal Censorship Approval</strong> from the Owner on ${ok}.</p>
+                    <div class="highlight-box" style="border-left-color: #28a745;">
+                        <strong>Status:</strong> Ready for Mass Production<br>
+                        <strong>Projected Installation:</strong> ${launch}
+                    </div>
+                    <p>Mass production has been released. We will share the professional photos once the campaign is live. Contact our Sales team for details. Thank you for your partnership!</p>
+                `;
+            }
+
+            html += `
+                <div class="footer-sig">
+                    Best Regards,<br>
+                    <strong>${myname}</strong><br>
+                    ${jobtitle}<br>
+                    POADesign Hong Kong
+                </div>
+            `;
+            document.getElementById('emailPreview').innerHTML = html;
+        }
+
+        function copyPreview() {
+            const range = document.createRange();
+            range.selectNode(document.getElementById('emailPreview'));
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            document.execCommand("copy");
+            alert("Email content copied! You can now paste it into Outlook.");
+        }
+
+        switchTemplate('stage1');
+    </script>
+</body>
+</html>
